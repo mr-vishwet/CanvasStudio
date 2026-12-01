@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 import '../providers/example_template_provider.dart';
@@ -75,7 +77,7 @@ class _BrandProfileScreenState extends State<BrandProfileScreen> {
               'Business Information',
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: ui.FontWeight.bold,
               ),
             ),
             const SizedBox(height: 16),
@@ -119,7 +121,7 @@ class _BrandProfileScreenState extends State<BrandProfileScreen> {
               'Logo',
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: ui.FontWeight.bold,
               ),
             ),
             const SizedBox(height: 16),
@@ -198,7 +200,7 @@ class _BrandProfileScreenState extends State<BrandProfileScreen> {
       businessName: _businessNameController.text,
       phone: _phoneController.text,
       address: _addressController.text,
-      logoUrl: _logoUrl.isNotEmpty ? _logoUrl : null,
+      logoUrl: (_logoUrl?.isNotEmpty ?? false) ? _logoUrl : null,
       tagline: _taglineController.text.isNotEmpty
           ? _taglineController.text
           : null,

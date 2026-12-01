@@ -1,53 +1,77 @@
-import 'package:test/test.dart';
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
+
+class _FakeAudioProvider implements AudioProvider {
+  _FakeAudioProvider({this.tracks = const []});
+
+  final List<AudioTrack> tracks;
+  Completer<void>? gate;
+
+  @override
+  Future<List<AudioTrack>> fetchTracks({String? festival, int page = 1}) async {
+    if (gate != null) await gate!.future;
+    return tracks;
+  }
+
+  @override
+  Future<List<String>> fetchCategories() async => [];
+
+  @override
+  Future<List<AudioTrack>> fetchUserUploads() async => tracks;
+
+  @override
+  Future<AudioTrack> uploadAudio(String localFilePath) async => tracks.first;
+
+  @override
+  bool canAccessTrack(AudioTrack track) => true;
+}
+
+const _track = AudioTrack(
+  id: 'at_1',
+  title: 'Track 1',
+  artist: 'Artist 1',
+  url: 'https://cdn.example.com/t1.mp3',
+  durationMs: 180000,
+);
 
 void main() {
   group('AudioLibraryController (state)', () {
     test('initializes with empty tracks', () {
-      final controller = AudioLibraryController(null);
+      final controller = AudioLibraryController(_FakeAudioProvider());
       expect(controller.tracks, isEmpty);
       expect(controller.isLoading, false);
       expect(controller.selected, null);
     });
 
-    test('setTracks updates tracks and notifies', () {
-      final controller = AudioLibraryController(null);
-      var notifyCount = 0;
-      controller.addListener(() => notifyCount++);
+    test('loadTracks populates tracks from provider', () async {
+      final controller = AudioLibraryController(
+        _FakeAudioProvider(tracks: const [_track]),
+      );
 
-      controller.setTracks([
-        const AudioTrack(
-          id: 'at_1',
-          title: 'Track 1',
-          artist: 'Artist 1',
-          url: 'https://cdn.example.com/t1.mp3',
-          durationMs: 180000,
-        ),
-      ]);
+      await controller.loadTracks();
 
       expect(controller.tracks, hasLength(1));
       expect(controller.tracks.first.title, 'Track 1');
-      expect(notifyCount, 1);
     });
 
-    test('setLoading updates isLoading and notifies', () {
-      final controller = AudioLibraryController(null);
-      var notifyCount = 0;
-      controller.addListener(() => notifyCount++);
+    test('loadTracks sets isLoading while fetching and clears it after',
+        () async {
+      final provider = _FakeAudioProvider(tracks: const [_track]);
+      provider.gate = Completer<void>();
+      final controller = AudioLibraryController(provider);
 
-      controller.setLoading(true);
+      final future = controller.loadTracks();
       expect(controller.isLoading, true);
-      expect(notifyCount, 1);
 
-      controller.setLoading(false);
+      provider.gate!.complete();
+      await future;
       expect(controller.isLoading, false);
-      expect(notifyCount, 2);
     });
 
-    test('selectTrack updates selected and notifies', () {
-      final controller = AudioLibraryController(null);
-      var notifyCount = 0;
-      controller.addListener(() => notifyCount++);
+    test('selectTrack updates selected and clearSelection resets it', () {
+      final controller = AudioLibraryController(_FakeAudioProvider());
 
       const track = AudioTrack(
         id: 'at_1',
@@ -58,20 +82,18 @@ void main() {
       );
       controller.selectTrack(track);
       expect(controller.selected, track);
-      expect(notifyCount, 1);
 
-      controller.selectTrack(null);
+      controller.clearSelection();
       expect(controller.selected, null);
-      expect(notifyCount, 2);
     });
 
     test('selectedAsConfig returns null when no track selected', () {
-      final controller = AudioLibraryController(null);
+      final controller = AudioLibraryController(_FakeAudioProvider());
       expect(controller.selectedAsConfig(), null);
     });
 
     test('selectedAsConfig returns AudioConfig when track selected', () {
-      final controller = AudioLibraryController(null);
+      final controller = AudioLibraryController(_FakeAudioProvider());
       const track = AudioTrack(
         id: 'at_1',
         title: 'Track 1',
@@ -93,10 +115,12 @@ void main() {
       expect(config.festival, 'diwali');
     });
 
-    test('disposing does not throw', () {
-      final controller = AudioLibraryController(null);
-      controller.dispose();
-      expect(true, isTrue);
+    test('loadUserUploads populates tracks', () async {
+      final controller = AudioLibraryController(
+        _FakeAudioProvider(tracks: const [_track]),
+      );
+      await controller.loadUserUploads();
+      expect(controller.tracks, hasLength(1));
     });
   });
 }

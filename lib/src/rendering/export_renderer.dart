@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/painting.dart';
@@ -64,7 +65,7 @@ class ExportRenderer {
     }
 
     return ExportResult(
-      bytes: bytes,
+      bytes: Uint8List.fromList(bytes),
       width: w,
       height: h,
       format: format,
@@ -73,7 +74,7 @@ class ExportRenderer {
 }
 
 class ExportResult {
-  final List<int> bytes;
+  final Uint8List bytes;
   final int width;
   final int height;
   final ExportFormat format;

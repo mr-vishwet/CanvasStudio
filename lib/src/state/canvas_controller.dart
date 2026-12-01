@@ -6,6 +6,9 @@ import '../models/audio_config.dart';
 import '../models/brand_profile.dart';
 import '../models/export/export_config.dart';
 import '../models/export/video_trim_config.dart';
+import '../models/mcp_server_config.dart';
+import '../models/ai_task_record.dart';
+import '../providers/ai_agent_provider.dart';
 import 'history_manager.dart';
 import 'selection_state.dart';
 
@@ -16,6 +19,13 @@ class CanvasController extends ChangeNotifier {
 
   // Text edit mode — layer currently being edited
   String? _editingLayerId;
+
+  // ── AI mode state ─────────────────────────────────────────
+  bool _isAiModeEnabled = false;
+  final List<AiTaskRecord> _aiTaskHistory = [];
+  final List<McpServerConfig> _mcpServers = [];
+  AiTaskRecord? _currentAiTask;
+  AiAgentProvider? _aiAgent;
 
   CanvasController(CanvasDocument document) : _document = document;
 
@@ -43,6 +53,12 @@ class CanvasController extends ChangeNotifier {
   bool get canRedo => _history.canRedo;
   bool get isTextEditing => _editingLayerId != null;
   String? get editingLayerId => _editingLayerId;
+
+  // ── AI mode getters ───────────────────────────────────────
+  bool get isAiModeEnabled => _isAiModeEnabled;
+  List<AiTaskRecord> get aiTaskHistory => List.unmodifiable(_aiTaskHistory);
+  List<McpServerConfig> get mcpServers => List.unmodifiable(_mcpServers);
+  AiTaskRecord? get currentAiTask => _currentAiTask;
 
   // ── Internal mutation helper ──────────────────────────────
 
@@ -222,6 +238,97 @@ class CanvasController extends ChangeNotifier {
     // Push to history as a single undo step for the entire text edit session
     _history.push(_document);
     exitTextEditMode();
+  }
+
+  // ── AI mode ───────────────────────────────────────────────
+
+  void toggleAiMode() {
+    _isAiModeEnabled = !_isAiModeEnabled;
+    if (!_isAiModeEnabled) _currentAiTask = null;
+    notifyListeners();
+  }
+
+  /// Host app calls this to wire its concrete MCP / AI agent into the controller.
+  void setAiAgent(AiAgentProvider? agent) {
+    _aiAgent = agent;
+    notifyListeners();
+  }
+
+  AiAgentProvider? get aiAgent => _aiAgent;
+
+  /// Send [task] to the connected AI agent and record the outcome in history.
+  /// Requires [CanvasEditorConfig.aiAgent] to be set by the host app.
+  Future<void> runAiTask(String task) async {
+    if (!_isAiModeEnabled) return;
+
+    _currentAiTask = AiTaskRecord(
+      id: 'ai_${DateTime.now().microsecondsSinceEpoch}',
+      task: task,
+      status: AiTaskStatus.pending,
+      createdAt: DateTime.now(),
+    );
+    notifyListeners();
+
+    final agent = _aiAgent;
+    if (agent == null) {
+      _currentAiTask = _currentAiTask!.copyWith(
+        status: AiTaskStatus.failed,
+        error: 'No AI agent connected. Set CanvasEditorConfig.aiAgent.',
+      );
+      _aiTaskHistory.add(_currentAiTask!);
+      notifyListeners();
+      return;
+    }
+
+    try {
+      await agent.performTask(task);
+      _currentAiTask = _currentAiTask!.copyWith(status: AiTaskStatus.completed);
+    } catch (e) {
+      _currentAiTask = _currentAiTask!.copyWith(
+        status: AiTaskStatus.failed,
+        error: e.toString(),
+      );
+    }
+    _aiTaskHistory.add(_currentAiTask!);
+    _currentAiTask = null;
+    notifyListeners();
+  }
+
+  /// Connect (or update) an MCP server. Replaces an existing entry with the
+  /// same [id].
+  void connectMcpServer(McpServerConfig config) {
+    final index = _mcpServers.indexWhere((s) => s.id == config.id);
+    final connected = config.copyWith(
+      isConnected: true,
+      connectedAt: DateTime.now(),
+    );
+    if (index == -1) {
+      _mcpServers.add(connected);
+    } else {
+      _mcpServers[index] = connected;
+    }
+    notifyListeners();
+  }
+
+  void disconnectMcpServer(String id) {
+    final index = _mcpServers.indexWhere((s) => s.id == id);
+    if (index == -1) return;
+    final s = _mcpServers[index];
+    // copyWith can't express "set to null" (?? keeps existing), so rebuild
+    _mcpServers[index] = McpServerConfig(
+      id: s.id,
+      name: s.name,
+      endpoint: s.endpoint,
+      authToken: s.authToken,
+      isConnected: false,
+      connectedAt: null,
+    );
+    notifyListeners();
+  }
+
+  void clearAiHistory() {
+    _aiTaskHistory.clear();
+    notifyListeners();
   }
 
   // ── History ───────────────────────────────────────────────

@@ -1,5 +1,5 @@
 import 'package:flutter/painting.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -34,7 +34,7 @@ void main() {
     });
 
     test('denormalize converts 0-1 rect to pixel coordinates', () {
-      final norm = Rect.fromLTWH(0.1, 0.1, 0.4, 0.3);
+      final norm = Rect.fromLTRB(0.1, 0.1, 0.4, 0.3);
       final imageSize = const Size(100, 200);
       final denormalized = CropHandler.denormalize(norm, imageSize);
 

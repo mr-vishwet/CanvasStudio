@@ -1,4 +1,5 @@
-import 'package:test/test.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -6,12 +7,14 @@ void main() {
     test('replaces placeholder text layers with brand values', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           TextLayer(
             id: 'l1',
             name: 'Business Name',
             position: const Offset(100, 100),
             size: const Size(400, 60),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Your Business Name',
             placeholderName: 'business_name',
           ),
@@ -20,6 +23,8 @@ void main() {
             name: 'Phone',
             position: const Offset(100, 180),
             size: const Size(300, 40),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: '+91 00000 00000',
             placeholderName: 'phone',
           ),
@@ -28,11 +33,12 @@ void main() {
             name: 'Address',
             position: const Offset(100, 240),
             size: const Size(500, 40),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Your Address',
             placeholderName: 'address',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Sharma Electronics',
@@ -52,7 +58,7 @@ void main() {
     test('replaces logo image layer with brand logo URL', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           ImageLayer(
             id: 'l1',
             name: 'Logo',
@@ -61,8 +67,7 @@ void main() {
             imageUrl: '',
             placeholderName: 'logo',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Test Co',
@@ -78,17 +83,18 @@ void main() {
     test('does not crash when tagline is null', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           TextLayer(
             id: 'l1',
             name: 'Tagline',
             position: const Offset(100, 100),
             size: const Size(400, 60),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Your Tagline',
             placeholderName: 'tagline',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Test Co',
@@ -104,17 +110,18 @@ void main() {
     test('replaces tagline when provided', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           TextLayer(
             id: 'l1',
             name: 'Tagline',
             position: const Offset(100, 100),
             size: const Size(400, 60),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Your Tagline',
             placeholderName: 'tagline',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Test Co',
@@ -130,16 +137,17 @@ void main() {
     test('leaves non-placeholder layers unchanged', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           TextLayer(
             id: 'l1',
             name: 'Regular Text',
             position: const Offset(100, 100),
             size: const Size(400, 60),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Hello World',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Test Co',
@@ -154,17 +162,18 @@ void main() {
     test('returns new document (immutable)', () {
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [
+      ).copyWith(layers: [
           TextLayer(
             id: 'l1',
             name: 'Business Name',
             position: const Offset(100, 100),
             size: const Size(400, 60),
+            fontFamily: 'Roboto',
+            fontSize: 24,
             text: 'Your Business Name',
             placeholderName: 'business_name',
           ),
-        ],
-      );
+        ]);
 
       final result = BrandAutoFill.apply(doc, const BrandProfile(
         businessName: 'Test Co',
@@ -173,9 +182,9 @@ void main() {
       ));
 
       // Original document should be unchanged
-      expect(doc.layers[0].text, 'Your Business Name');
+      expect((doc.layers[0] as TextLayer).text, 'Your Business Name');
       // Result should be different
-      expect(result.layers[0].text, 'Test Co');
+      expect((result.layers[0] as TextLayer).text, 'Test Co');
       expect(result.id, doc.id); // Same document id
     });
 

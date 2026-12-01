@@ -1,5 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/painting.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -16,15 +18,16 @@ void main() {
       expect(filter, isA<ColorFilter>());
     });
 
-    test('blurFilter returns ImageFilter.none for zero radius', () {
+    // SDK has no ImageFilter.none: a zero radius maps to a zero-sigma blur.
+    test('blurFilter returns zero-sigma blur for zero radius', () {
       final filter = EffectEngine.blurFilter(0.0);
-      expect(filter, ImageFilter.none);
+      expect(filter, ImageFilter.blur(sigmaX: 0.0, sigmaY: 0.0));
     });
 
     test('blurFilter returns ImageFilter.blur for positive radius', () {
       final filter = EffectEngine.blurFilter(5.0);
       expect(filter, isA<ImageFilter>());
-      expect(filter, isNot(ImageFilter.none));
+      expect(filter, isNot(ImageFilter.blur(sigmaX: 0.0, sigmaY: 0.0)));
     });
 
     test('needsShader returns true for non-zero saturation', () {

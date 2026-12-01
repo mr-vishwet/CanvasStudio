@@ -492,3 +492,33 @@ Phase 6 — Polish + Publish (Week 10)
   ✅ Example app
   ✅ API documentation
   ✅ pub.dev publish prep (CHANGELOG, LICENSE, README)
+  ✅ AI Mode / MCP provider (AiAgentProvider + MCP server config + AI panel)
+
+---
+
+## 16. AI MODE / MCP PROVIDER
+
+Host apps can connect their own MCP client or AI agent to the canvas so users
+can run natural-language tasks (e.g. "Remove background from selected layer")
+directly on the canvas.
+
+- `AiAgentProvider` (`lib/src/providers/ai_agent_provider.dart`): pure-Dart
+  abstract class with `Future<void> performTask(String task)`. The host app
+  supplies the concrete implementation and passes it via
+  `CanvasEditorConfig(aiAgent: myAgent)`. The SDK never instantiates an agent.
+- `CanvasController` AI state: `isAiModeEnabled`, `toggleAiMode()`,
+  `runAiTask(String)`, `setAiAgent(AiAgentProvider?)`,
+  `connectMcpServer(McpServerConfig)`, `disconnectMcpServer(String)`,
+  `aiTaskHistory`, `mcpServers`, `currentAiTask`.
+- `McpServerConfig` (`lib/src/models/mcp_server_config.dart`): describes an MCP
+  server endpoint + auth token + connection state.
+- `AiTaskRecord` (`lib/src/models/ai_task_record.dart`): records each task with
+  status (pending/completed/failed) and any error.
+- `AiModePanel` (`lib/src/widgets/panels/ai_mode_panel.dart`): slide-in panel
+  with AI toggle, MCP server connect/disconnect, task input, and task history.
+- `EditorFeature.aiMode` gates the AI toolbar button; a snackbar guides the
+  user to connect an agent when none is configured.
+
+The agent mutates canvas state directly through the controller it receives, so
+the host app should validate/sanitize tasks — a misbehaving agent can corrupt
+document state.

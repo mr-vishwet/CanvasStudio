@@ -1,12 +1,12 @@
 # 🎨 canvas_studio
 
-> A lightweight, general-purpose Flutter SDK for building image & video editing canvas experiences — **offline-first, on-device, pub.dev ready**.
+> A lightweight, general-purpose Flutter SDK for building image & video editing canvas experiences — **plug and play, offline-first, on-device, pub.dev ready**.
 
 ---
 
 ## 🎯 What We're Building
 
-**canvas_studio** is a Flutter SDK that host apps embed to give their users a full-featured image and video editing canvas — no backend required for 91% of features.
+**canvas_studio** is a **plug-and-play** Flutter SDK that host apps embed to handle their image & video editing mechanisms end to end — drop it in, no backend required for 91% of features.
 
 <p align="center">
   <img src="docs/assets/reference/Diagonal%20Demo%20App%20Overlay.png" width="340" alt="Canvas Studio demo app — home screen with projects and templates">

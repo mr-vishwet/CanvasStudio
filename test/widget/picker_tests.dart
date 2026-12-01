@@ -6,7 +6,7 @@ void main() {
   group('ColorPicker', () {
     testWidgets('renders color presets', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: ColorPicker(
             color: Colors.red,
             onColorChanged: (color) {},
@@ -45,7 +45,7 @@ void main() {
   group('EffectPicker', () {
     testWidgets('renders effect sliders', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: EffectPicker(
             effect: EffectConfig(),
             onEffectChanged: (effect) {},
@@ -79,7 +79,7 @@ void main() {
   group('FontPicker', () {
     testWidgets('renders font dropdown', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: FontPicker(
             selectedFont: 'Roboto',
             onFontSelected: (font) {},

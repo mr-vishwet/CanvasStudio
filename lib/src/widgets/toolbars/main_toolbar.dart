@@ -10,12 +10,30 @@ class MainToolbar extends StatelessWidget {
   final void Function(ExportFormat) onExport;
   final void Function(EditorFeature)? onFeatureLocked;
 
+  /// Host-app callbacks so real panels/pickers open instead of placeholders.
+  final VoidCallback? onAddText;
+  final VoidCallback? onAddImage;
+  final VoidCallback? onAddSticker;
+  final VoidCallback? onOpenLayers;
+  final VoidCallback? onOpenAudio;
+  final VoidCallback? onOpenBrand;
+  final VoidCallback? onOpenEffects;
+  final VoidCallback? onOpenImages;
+
   const MainToolbar({
     super.key,
     required this.controller,
     required this.config,
     required this.onExport,
     this.onFeatureLocked,
+    this.onAddText,
+    this.onAddImage,
+    this.onAddSticker,
+    this.onOpenLayers,
+    this.onOpenAudio,
+    this.onOpenBrand,
+    this.onOpenEffects,
+    this.onOpenImages,
   });
 
   @override
@@ -46,36 +64,47 @@ class MainToolbar extends StatelessWidget {
             onTap: () => _onTapImage(context),
           ),
           _ToolbarItem(
+            icon: Icons.photo_library,
+            label: 'Images',
+            onTap: () => _onTapImages(context),
+          ),
+          _ToolbarItem(
             icon: Icons.auto_awesome,
             label: 'Stickers',
-            onTap: () => _checkFeature(context, EditorFeature.stickers, () {}),
+            onTap: () => _checkFeature(context, EditorFeature.stickers, () => _onTapSticker(context)),
           ),
           _ToolbarItem(
             icon: Icons.format_shapes_outlined,
             label: 'Shapes',
-            onTap: () => _checkFeature(context, EditorFeature.shapes, () {}),
+            onTap: () => _checkFeature(context, EditorFeature.shapes, () => _onTapShapes(context)),
           ),
           _ToolbarItem(
             icon: Icons.tune,
             label: 'Effects',
-            onTap: () => _checkFeature(context, EditorFeature.effects, () {}),
+            onTap: () => _checkFeature(context, EditorFeature.effects, () => _onTapEffects(context)),
           ),
           _ToolbarItem(
             icon: Icons.music_note_outlined,
             label: 'Audio',
-            onTap: () => _checkFeature(context, EditorFeature.unlimitedAudio, () {}),
+            onTap: () => _checkFeature(context, EditorFeature.unlimitedAudio, () => _onTapAudio(context)),
           ),
           if (config.enableLayerPanel)
             _ToolbarItem(
               icon: Icons.layers_outlined,
               label: 'Layers',
-              onTap: () => _showLayersPanel(context),
+              onTap: () => _onTapLayers(context),
             ),
           if (config.enableBrandFill)
             _ToolbarItem(
               icon: Icons.business_outlined,
               label: 'Brand',
-              onTap: () => _checkFeature(context, EditorFeature.brandFill, () {}),
+              onTap: () => _checkFeature(context, EditorFeature.brandFill, () => _onTapBrand(context)),
+            ),
+          if (config.isFeatureEnabled(EditorFeature.aiMode))
+            _ToolbarItem(
+              icon: Icons.auto_awesome_outlined,
+              label: 'AI',
+              onTap: () => _runAiTask(context),
             ),
           _ToolbarItem(
             icon: Icons.photo_size_select_large_outlined,
@@ -103,6 +132,25 @@ class MainToolbar extends StatelessWidget {
     onAllowed();
   }
 
+  void _runAiTask(BuildContext context) {
+    final agent = config.aiAgent;
+    if (agent == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Connect an AI agent to use AI mode')),
+      );
+      return;
+    }
+    agent.performTask('Improve the selected layer');
+  }
+
+  void _onTapImages(BuildContext context) {
+    onOpenImages ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Images library not wired by host app')),
+      );
+    }();
+  }
+
   void _onTapText(BuildContext context) {
     if (controller.layers.length >= config.maxLayers) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -110,33 +158,73 @@ class MainToolbar extends StatelessWidget {
       );
       return;
     }
-    // Phase 2: opens TextEditSheet
-    // For now: add a default TextLayer at canvas center
-    final canvasSize = controller.document.canvasSize;
-    controller.addLayer(TextLayer(
-      id: 'text_${DateTime.now().millisecondsSinceEpoch}',
-      name: 'Text',
-      position: Offset(canvasSize.width / 4, canvasSize.height / 2 - 30),
-      size: Size(canvasSize.width / 2, 60),
-      text: 'Tap to edit',
-      fontFamily: 'Roboto',
-      fontSize: 32,
-    ));
+    onAddText ?? () {
+      // Default: add a TextLayer at canvas center
+      final canvasSize = controller.document.canvasSize;
+      controller.addLayer(TextLayer(
+        id: 'text_${DateTime.now().millisecondsSinceEpoch}',
+        name: 'Text',
+        position: Offset(canvasSize.width / 4, canvasSize.height / 2 - 30),
+        size: Size(canvasSize.width / 2, 60),
+        text: 'Tap to edit',
+        fontFamily: 'Roboto',
+        fontSize: 32,
+      ));
+    }();
   }
 
   void _onTapImage(BuildContext context) {
-    // Phase 2: opens ImagePicker
-    // Shell placeholder — shows snackbar for now
+    onAddImage ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Image picker not wired by host app')),
+      );
+    }();
+  }
+
+  void _onTapSticker(BuildContext context) {
+    onAddSticker ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sticker picker not wired by host app')),
+      );
+    }();
+  }
+
+  void _onTapShapes(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Image picker — Phase 2')),
+      const SnackBar(content: Text('Shapes — pick a shape to add')),
     );
   }
 
-  void _showLayersPanel(BuildContext context) {
-    // Phase 2: opens LayerPanel bottom sheet
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Layer panel — Phase 2')),
-    );
+  void _onTapEffects(BuildContext context) {
+    onOpenEffects ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Effects panel not wired by host app')),
+      );
+    }();
+  }
+
+  void _onTapAudio(BuildContext context) {
+    onOpenAudio ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Audio library not wired by host app')),
+      );
+    }();
+  }
+
+  void _onTapLayers(BuildContext context) {
+    onOpenLayers ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Layer panel not wired by host app')),
+      );
+    }();
+  }
+
+  void _onTapBrand(BuildContext context) {
+    onOpenBrand ?? () {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Brand panel not wired by host app')),
+      );
+    }();
   }
 }
 

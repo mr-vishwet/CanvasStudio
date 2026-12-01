@@ -53,7 +53,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(Icons.replace));
+      await tester.tap(find.byIcon(Icons.sync));
       expect(replaceTapped, true);
 
       await tester.tap(find.byIcon(Icons.crop));
@@ -88,7 +88,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.edit));
       expect(editTapped, true);
 
-      await tester.tap(find.byIcon(Icons.fonts));
+      await tester.tap(find.byIcon(Icons.text_format));
       expect(fontTapped, true);
 
       await tester.tap(find.byIcon(Icons.color_lens));

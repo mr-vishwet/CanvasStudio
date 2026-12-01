@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -122,18 +122,18 @@ void main() {
 
     test('itemById finds item by id', () {
       const items = [
-        CanvasToolbarItem(id: 'tool_a', label: 'A', icon: Icons.a),
-        CanvasToolbarItem(id: 'tool_b', label: 'B', icon: Icons.b),
+        CanvasToolbarItem(id: 'tool_a', label: 'A', icon: Icons.build),
+        CanvasToolbarItem(id: 'tool_b', label: 'B', icon: Icons.star),
       ];
       const config = CanvasToolbarConfig(mainItems: items);
       final found = config.itemById('tool_b', items);
-      expect(found.id, 'tool_b');
+      expect(found!.id, 'tool_b');
       expect(found.label, 'B');
     });
 
     test('itemById throws StateError for missing id', () {
       const items = [
-        CanvasToolbarItem(id: 'tool_a', label: 'A', icon: Icons.a),
+        CanvasToolbarItem(id: 'tool_a', label: 'A', icon: Icons.build),
       ];
       const config = CanvasToolbarConfig(mainItems: items);
       expect(() => config.itemById('missing', items), throwsStateError);
@@ -167,43 +167,53 @@ void main() {
   });
 
   group('CanvasEditorLocalizations', () {
-    test('default localizations have all strings', () {
-      const loc = CanvasEditorLocalizations();
-      expect(loc.undo, 'Undo');
-      expect(loc.redo, 'Redo');
-      expect(loc.export, 'Export');
-      expect(loc.saveDraft, 'Save draft');
-      expect(loc.layers, 'Layers');
-      expect(loc.addLayer, 'Add layer');
-      expect(loc.deleteLayer, 'Delete layer');
-      expect(loc.duplicateLayer, 'Duplicate');
-      expect(loc.textTool, 'Text');
-      expect(loc.imageTool, 'Image');
-      expect(loc.shapeTool, 'Shape');
-      expect(loc.stickerTool, 'Sticker');
-      expect(loc.paintTool, 'Paint');
-      expect(loc.audioTool, 'Audio');
-      expect(loc.videoTool, 'Video');
-      expect(loc.cropTool, 'Crop');
-      expect(loc.filterTool, 'Filter');
-      expect(loc.removeBg, 'Remove background');
-      expect(loc.brandFill, 'Brand fill');
-      expect(loc.settings, 'Settings');
-      expect(loc.close, 'Close');
-      expect(loc.check, 'OK');
-      expect(loc.more, 'More');
-      expect(loc.exporting, 'Exporting...');
-      expect(loc.featureLocked, 'Feature locked');
-      expect(loc.layerCount, 'layers');
-      expect(loc.selectAudio, 'Select audio');
-      expect(loc.selectSticker, 'Select sticker');
-      expect(loc.selectFont, 'Select font');
-      expect(loc.selectColor, 'Select color');
-      expect(loc.enterText, 'Enter text');
-      expect(loc.tapToEdit, 'Tap to edit');
-      expect(loc.noLayers, 'No layers');
-      expect(loc.templateLoaded, 'Template loaded');
-      expect(loc.draftSaved, 'Draft saved');
+    // The SDK only exposes CanvasEditorLocalizations.of(context); there is no
+    // public constructor, so resolve the default instance through a context.
+    testWidgets('default localizations have all strings', (tester) async {
+      CanvasEditorLocalizations? loc;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(builder: (context) {
+            loc = CanvasEditorLocalizations.of(context);
+            return const SizedBox();
+          }),
+        ),
+      );
+      expect(loc!.undo, 'Undo');
+      expect(loc!.redo, 'Redo');
+      expect(loc!.export, 'Export');
+      expect(loc!.saveDraft, 'Save draft');
+      expect(loc!.layers, 'Layers');
+      expect(loc!.addLayer, 'Add layer');
+      expect(loc!.deleteLayer, 'Delete layer');
+      expect(loc!.duplicateLayer, 'Duplicate');
+      expect(loc!.textTool, 'Text');
+      expect(loc!.imageTool, 'Image');
+      expect(loc!.shapeTool, 'Shape');
+      expect(loc!.stickerTool, 'Sticker');
+      expect(loc!.paintTool, 'Paint');
+      expect(loc!.audioTool, 'Audio');
+      expect(loc!.videoTool, 'Video');
+      expect(loc!.cropTool, 'Crop');
+      expect(loc!.filterTool, 'Filter');
+      expect(loc!.removeBg, 'Remove background');
+      expect(loc!.brandFill, 'Brand fill');
+      expect(loc!.settings, 'Settings');
+      expect(loc!.close, 'Close');
+      expect(loc!.check, 'OK');
+      expect(loc!.more, 'More');
+      expect(loc!.exporting, 'Exporting...');
+      expect(loc!.featureLocked, 'Feature locked');
+      expect(loc!.layerCount, 'layers');
+      expect(loc!.selectAudio, 'Select audio');
+      expect(loc!.selectSticker, 'Select sticker');
+      expect(loc!.selectFont, 'Select font');
+      expect(loc!.selectColor, 'Select color');
+      expect(loc!.enterText, 'Enter text');
+      expect(loc!.tapToEdit, 'Tap to edit');
+      expect(loc!.noLayers, 'No layers');
+      expect(loc!.templateLoaded, 'Template loaded');
+      expect(loc!.draftSaved, 'Draft saved');
     });
   });
 }

@@ -21,7 +21,7 @@ class ExampleStickerProvider implements StickerProvider {
       const Sticker(
         id: 's_diya',
         name: 'Diwali Diya',
-        url: 'https://cdn.example.com/stickers/diya.png',
+        url: 'https://cdn-icons-png.flaticon.com/512/1065/1065023.png',
         categoryId: 'cat_festival',
         width: 100,
         height: 100,
@@ -29,7 +29,7 @@ class ExampleStickerProvider implements StickerProvider {
       const Sticker(
         id: 's_lakshmi',
         name: 'Lakshmi',
-        url: 'https://cdn.example.com/stickers/lakshmi.png',
+        url: 'https://cdn-icons-png.flaticon.com/512/2906/2906648.png',
         categoryId: 'cat_festival',
         width: 100,
         height: 100,
@@ -37,7 +37,7 @@ class ExampleStickerProvider implements StickerProvider {
       const Sticker(
         id: 's_logo_placeholder',
         name: 'Logo Placeholder',
-        url: 'https://cdn.example.com/stickers/logo_placeholder.png',
+        url: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
         categoryId: 'cat_business',
         width: 100,
         height: 100,
@@ -45,7 +45,7 @@ class ExampleStickerProvider implements StickerProvider {
       const Sticker(
         id: 's_smile',
         name: 'Smiley',
-        url: 'https://cdn.example.com/stickers/smile.png',
+        url: 'https://cdn-icons-png.flaticon.com/512/202/202826.png',
         categoryId: 'cat_emoji',
         width: 80,
         height: 80,
@@ -53,7 +53,7 @@ class ExampleStickerProvider implements StickerProvider {
       const Sticker(
         id: 's_heart',
         name: 'Heart',
-        url: 'https://cdn.example.com/stickers/heart.png',
+        url: 'https://cdn-icons-png.flaticon.com/512/788/788842.png',
         categoryId: 'cat_emoji',
         width: 80,
         height: 80,

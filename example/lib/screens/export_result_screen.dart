@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
@@ -35,7 +38,7 @@ class ExportResultScreen extends StatelessWidget {
               'Exported Successfully',
               style: TextStyle(
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontWeight: ui.FontWeight.bold,
               ),
             ),
             const SizedBox(height: 16),
@@ -67,7 +70,7 @@ class ExportResultScreen extends StatelessWidget {
                       'Export Details',
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: ui.FontWeight.bold,
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
@@ -118,7 +121,7 @@ class ExportResultScreen extends StatelessWidget {
             value,
             style: const TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontWeight: ui.FontWeight.w500,
             ),
           ),
         ],

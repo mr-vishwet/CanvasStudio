@@ -10,6 +10,7 @@ dependencies:
     sdk: flutter
   canvas_studio:
     path: ../          # ← points to package root
+  image_picker: ^1.1.0
 
 dev_dependencies:
   flutter_test:

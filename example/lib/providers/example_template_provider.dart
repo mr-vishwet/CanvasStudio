@@ -1,4 +1,5 @@
 import 'package:canvas_studio/canvas_studio.dart';
+import 'package:flutter/painting.dart';
 import 'dart:convert';
 
 class ExampleTemplateProvider implements TemplateProvider {
@@ -93,7 +94,7 @@ class ExampleTemplateProvider implements TemplateProvider {
             'opacity': 1.0,
             'is_visible': true,
             'is_locked': false,
-            'image_url': '',
+            'image_url': 'https://picsum.photos/seed/business/200/200',
           },
         ],
       ),

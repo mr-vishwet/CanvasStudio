@@ -1,4 +1,5 @@
-import 'package:test/test.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -129,8 +130,8 @@ void main() {
         applyWatermark: false,
       );
       final command = FFmpegCommandBuilder.build(config);
-      expect(command, contains('-ss 0.005'));
-      expect(command, contains('-to 0.03'));
+      expect(command, contains('-ss 5.0'));
+      expect(command, contains('-to 30.0'));
     });
 
     test('build includes watermark filter when applyWatermark is true', () {
@@ -172,8 +173,8 @@ void main() {
       );
       expect(command, contains('ffmpeg'));
       expect(command, contains('-i input.mp4'));
-      expect(command, contains('-ss 0.01'));
-      expect(command, contains('-to 0.06'));
+      expect(command, contains('-ss 10.0'));
+      expect(command, contains('-to 60.0'));
       expect(command, contains('-c copy'));
     });
   });

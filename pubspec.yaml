@@ -16,19 +16,12 @@ dependencies:
 
   # Image handling
   cached_network_image: ^3.3.1
-  image_cropper: ^11.0.0          # was ^7.0.0 — v11 fixes web dep conflict with image_background_remover
+  image_cropper: ^11.0.0
   image: ^4.1.7
 
-  # Background removal — ONNX on-device (adds ~30MB to app)
-  image_background_remover: ^2.0.0
-
-  # Video / FFmpeg on-device — latest stable is 4.1.0
-  ffmpeg_kit_flutter_new: ^4.1.0  # was ^6.0.3 (never existed) and ^3.2.0 (outdated)
+  # Video
   video_player: ^2.8.3
-  video_thumbnail: ^0.5.3
 
-  # Audio playback — latest is 0.10.5
-  just_audio: ^0.10.0             # was ^0.9.38 (outdated)
 
   # Color picker
   flutter_colorpicker: ^1.1.0
@@ -41,9 +34,6 @@ dependencies:
 
   # Connectivity
   connectivity_plus: ^6.0.3
-
-  # In-app purchases
-  in_app_purchase: ^3.1.13
 
   # Export / save to gallery
   path_provider: ^2.1.2
@@ -61,15 +51,7 @@ dev_dependencies:
   build_runner: ^2.4.9
 
 flutter:
-  uses-material-design: true    # ← ADD THIS
-
-  assets:
-    - assets/fonts/indic/
-    - assets/fonts/latin/
-    - assets/templates/starter/
-    - assets/stickers/default/
-    - assets/audio/starter/
-    - assets/icons/
+  uses-material-design: true
 
 
 #  flutter pub get

@@ -1,4 +1,5 @@
-import 'package:test/test.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -16,6 +17,8 @@ void main() {
         name: 'Animated Text',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Hello',
         entranceAnimation: const AnimationConfig(
           type: AnimationType.fade,
@@ -25,8 +28,7 @@ void main() {
       );
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [layer],
-      );
+      ).copyWith(layers: [layer]);
       expect(AnimationPreview.hasAnimations(doc), isTrue);
     });
 
@@ -36,6 +38,8 @@ void main() {
         name: 'Animated Text',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Hello',
         exitAnimation: const AnimationConfig(
           type: AnimationType.slideLeft,
@@ -45,8 +49,7 @@ void main() {
       );
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [layer],
-      );
+      ).copyWith(layers: [layer]);
       expect(AnimationPreview.hasAnimations(doc), isTrue);
     });
 
@@ -56,6 +59,8 @@ void main() {
         name: 'Animated Text',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Hello',
         entranceAnimation: const AnimationConfig(
           type: AnimationType.fade,
@@ -80,6 +85,8 @@ void main() {
         name: 'Static Text',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Hello',
       );
       final animations = AnimationPreview.getLayerAnimations(layer);
@@ -99,6 +106,8 @@ void main() {
         name: 'Layer 1',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Text 1',
         entranceAnimation: const AnimationConfig(
           type: AnimationType.fade,
@@ -111,6 +120,8 @@ void main() {
         name: 'Layer 2',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Text 2',
         exitAnimation: const AnimationConfig(
           type: AnimationType.slideLeft,
@@ -120,8 +131,7 @@ void main() {
       );
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [layer1, layer2],
-      );
+      ).copyWith(layers: [layer1, layer2]);
       // Layer 2 exit ends at 5+2=7 seconds, which is the max
       expect(AnimationPreview.totalDuration(doc), const Duration(seconds: 7));
     });
@@ -132,6 +142,8 @@ void main() {
         name: 'Layer 1',
         position: const Offset(0, 0),
         size: const Size(100, 50),
+        fontFamily: 'Roboto',
+        fontSize: 24,
         text: 'Text',
         entranceAnimation: const AnimationConfig(
           type: AnimationType.zoom,
@@ -141,8 +153,7 @@ void main() {
       );
       final doc = CanvasDocument.empty(
         canvasSize: const Size(1080, 1080),
-        layers: [layer],
-      );
+      ).copyWith(layers: [layer]);
       // 3 + 2 = 5 seconds
       expect(AnimationPreview.totalDuration(doc), const Duration(seconds: 5));
     });

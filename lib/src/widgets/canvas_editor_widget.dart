@@ -6,6 +6,7 @@ import '../modules/export/export_handler.dart';
 import 'canvas_view.dart';
 import 'canvas_editor_config.dart';
 import 'toolbars/main_toolbar.dart';
+import 'panels/ai_mode_panel.dart';
 
 class CanvasEditorWidget extends StatefulWidget {
   final CanvasController controller;
@@ -28,6 +29,16 @@ class CanvasEditorWidget extends StatefulWidget {
   // Feature locked callback
   final void Function(EditorFeature)? onFeatureLocked;
 
+  // Panel / picker callbacks — host app opens real panels
+  final VoidCallback? onAddText;
+  final VoidCallback? onAddImage;
+  final VoidCallback? onAddSticker;
+  final VoidCallback? onOpenLayers;
+  final VoidCallback? onOpenAudio;
+  final VoidCallback? onOpenBrand;
+  final VoidCallback? onOpenEffects;
+  final VoidCallback? onOpenImages;
+
   final Color canvasBackground;
 
   const CanvasEditorWidget({
@@ -45,6 +56,14 @@ class CanvasEditorWidget extends StatefulWidget {
     this.onLayerDoubleTap,
     this.onSaveDraft,
     this.onFeatureLocked,
+    this.onAddText,
+    this.onAddImage,
+    this.onAddSticker,
+    this.onOpenLayers,
+    this.onOpenAudio,
+    this.onOpenBrand,
+    this.onOpenEffects,
+    this.onOpenImages,
     this.canvasBackground = Colors.white,
   });
 
@@ -62,6 +81,8 @@ class _CanvasEditorWidgetState extends State<CanvasEditorWidget> {
   void initState() {
     super.initState();
     _controller.addListener(_onControllerChanged);
+    // Wire the host app's AI agent into the controller
+    _controller.setAiAgent(_config.aiAgent);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.onEditorReady?.call();
     });
@@ -117,6 +138,14 @@ class _CanvasEditorWidgetState extends State<CanvasEditorWidget> {
           config: _config,
           onExport: _handleExport,
           onFeatureLocked: widget.onFeatureLocked,
+          onAddText: widget.onAddText,
+          onAddImage: widget.onAddImage,
+          onAddSticker: widget.onAddSticker,
+          onOpenLayers: widget.onOpenLayers,
+          onOpenAudio: widget.onOpenAudio,
+          onOpenBrand: widget.onOpenBrand,
+          onOpenEffects: widget.onOpenEffects,
+          onOpenImages: widget.onOpenImages,
         ),
       ],
     );
@@ -162,6 +191,19 @@ class _CanvasEditorWidgetState extends State<CanvasEditorWidget> {
               onPressed: widget.onSaveDraft,
               tooltip: 'Save draft',
             ),
+          // AI mode toggle
+          IconButton(
+            icon: Icon(
+              _controller.isAiModeEnabled
+                  ? Icons.auto_awesome
+                  : Icons.auto_awesome_outlined,
+              color: _controller.isAiModeEnabled
+                  ? Theme.of(context).colorScheme.primary
+                  : null,
+            ),
+            onPressed: () => _controller.toggleAiMode(),
+            tooltip: 'AI Mode',
+          ),
           // Export button
           widget.exportButtonOverride ??
               _buildExportButton(context),
@@ -185,9 +227,23 @@ class _CanvasEditorWidgetState extends State<CanvasEditorWidget> {
   }
 
   Widget _buildCanvasArea() {
-    return CanvasView(
-      controller: _controller,
-      backgroundColor: widget.canvasBackground,
+    return Stack(
+      children: [
+        CanvasView(
+          controller: _controller,
+          backgroundColor: widget.canvasBackground,
+        ),
+        if (_controller.isAiModeEnabled)
+          Positioned(
+            right: 0,
+            top: 56, // below top bar
+            bottom: 72, // above main toolbar
+            child: AiModePanel(
+              controller: _controller,
+              config: _config,
+            ),
+          ),
+      ],
     );
   }
 

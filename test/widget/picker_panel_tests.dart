@@ -11,6 +11,8 @@ void main() {
           name: 'Title',
           position: const Offset(0, 0),
           size: const Size(100, 50),
+          fontFamily: 'Roboto',
+          fontSize: 24,
           text: 'Hello',
         ),
         ImageLayer(
@@ -28,7 +30,7 @@ void main() {
             layers: layers,
             selectedId: 'l1',
             onLayerSelected: (id) {},
-            onLayerReordered: (old, new) {},
+            onLayerReordered: (index) {},
           ),
         ),
       );
@@ -48,12 +50,14 @@ void main() {
                 name: 'Title',
                 position: const Offset(0, 0),
                 size: const Size(100, 50),
+                fontFamily: 'Roboto',
+                fontSize: 24,
                 text: 'Hello',
               ),
             ],
             selectedId: null,
             onLayerSelected: (id) => selectedId = id,
-            onLayerReordered: (old, new) {},
+            onLayerReordered: (index) {},
           ),
         ),
       );

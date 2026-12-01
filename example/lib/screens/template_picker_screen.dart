@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 import '../providers/example_template_provider.dart';
@@ -147,7 +149,7 @@ class _TemplatePickerScreenState extends State<TemplatePickerScreen> {
                 Text(
                   template.name,
                   style: const TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: ui.FontWeight.bold,
                     fontSize: 14,
                   ),
                   maxLines: 1,

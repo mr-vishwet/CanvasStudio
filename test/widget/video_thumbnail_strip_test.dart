@@ -6,7 +6,7 @@ void main() {
   group('VideoThumbnailStrip', () {
     testWidgets('renders thumbnail count correctly', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: VideoThumbnailStrip(
             thumbnailUrls: ['url1', 'url2', 'url3'],
             selectedIndex: 1,
@@ -36,7 +36,7 @@ void main() {
 
     testWidgets('shows selection border on selected thumbnail', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
           home: VideoThumbnailStrip(
             thumbnailUrls: ['url1', 'url2'],
             selectedIndex: 1,

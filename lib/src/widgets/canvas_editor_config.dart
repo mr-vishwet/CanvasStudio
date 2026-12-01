@@ -1,6 +1,7 @@
 
 
 import '../models/export/export_config.dart';
+import '../providers/ai_agent_provider.dart';
 
 enum EditorFeature {
   removeBackground,
@@ -12,6 +13,7 @@ enum EditorFeature {
   stickers,
   shapes,
   layerPanel,
+  aiMode,
 }
 
 class CanvasEditorConfig {
@@ -24,6 +26,7 @@ class CanvasEditorConfig {
   final bool enableVideoExport;
   final bool enableBackgroundRemoval;
   final bool applyWatermark;
+  final AiAgentProvider? aiAgent;
 
   final int maxLayers;
   final int maxUndoSteps;
@@ -44,6 +47,7 @@ class CanvasEditorConfig {
     this.enableVideoExport = true,
     this.enableBackgroundRemoval = true,
     this.applyWatermark = false,
+    this.aiAgent,
     this.maxLayers = 20,
     this.maxUndoSteps = 50,
     this.minFontSize = 8.0,

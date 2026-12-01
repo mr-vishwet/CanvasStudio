@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:canvas_studio/canvas_studio.dart';
 
 void main() {
@@ -32,7 +32,7 @@ void main() {
     });
 
     test('containsIndicScript returns false for mixed Latin with no Indic', () {
-      expect(IndicFontSupport.containsIndicScript('12345 !@#$%'), isFalse);
+      expect(IndicFontSupport.containsIndicScript('12345 !@#\$%'), isFalse);
     });
 
     test('fontForScript returns correct font for devanagari', () {
