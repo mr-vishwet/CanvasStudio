@@ -26,19 +26,19 @@ Names and numbers in the screens are placeholder demo content.
 
 ## ✨ Features
 
-| Feature | Description | Status | Preview |
-|---------|-------------|--------|---------|
-| 🖼️ **Layered Canvas** | Text, Image, Shape, Sticker, Paint layers with z-order | ✅ Done | |
-| 🎬 **Video Export** | Image + audio → MP4 via on-device FFmpeg | ✅ Done | ![Video Export](example/assets/screenshots/feature-video.png) |
-| 🏷️ **Brand Auto-Fill** | PlaceholderName matching + logo injection | ✅ Done | |
-| 🧹 **BG Removal** | On-device ONNX U2Net (no API cost) | ✅ Done | ![Image Editing](example/assets/screenshots/feature-image.png) |
-| 🌐 **Indic Scripts** | Devanagari, Bengali, Tamil, Telugu, Gujarati | ✅ Done | ![Text Editing](example/assets/screenshots/feature-text.png) |
-| 🎨 **Full Customization** | Theme, icons, fonts, toolbar, hooks | ✅ Done | |
-| 📦 **Template System** | Pluggable `TemplateProvider` interface | ✅ Done | |
-| 🎵 **Audio Library** | Pluggable `AudioProvider` with preview | ✅ Done | |
-| ↩️ **Undo/Redo** | 50-step immutable snapshot stack | ✅ Done | |
-| 📐 **Snap Lines** | Center + edge alignment guides | ✅ Done | |
-| 📱 **Offline-First** | 91% of features work without internet | ✅ Done | |
+| Feature | Description | Preview |
+|---------|-------------|---------|
+| 🖼️ **Layered Canvas** | Text, Image, Shape, Sticker, Paint layers with z-order | |
+| 🎬 **Video Export** | Image + audio → MP4 via on-device FFmpeg | ![Video Export](example/assets/screenshots/feature-video.png) |
+| 🏷️ **Brand Auto-Fill** | PlaceholderName matching + logo injection | |
+| 🧹 **BG Removal** | On-device ONNX U2Net (no API cost) | ![Image Editing](example/assets/screenshots/feature-image.png) |
+| 🌐 **Indic Scripts** | Devanagari, Bengali, Tamil, Telugu, Gujarati | ![Text Editing](example/assets/screenshots/feature-text.png) |
+| 🎨 **Full Customization** | Theme, icons, fonts, toolbar, hooks | |
+| 📦 **Template System** | Pluggable `TemplateProvider` interface | |
+| 🎵 **Audio Library** | Pluggable `AudioProvider` with preview | |
+| ↩️ **Undo/Redo** | 50-step immutable snapshot stack | |
+| 📐 **Snap Lines** | Center + edge alignment guides | |
+| 📱 **Offline-First** | 91% of features work without internet | |
 
 ---
 
