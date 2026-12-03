@@ -4,26 +4,6 @@
 
 ---
 
-## 📸 What You'll Build
-
-When the SDK is complete, your host app will look and feel like this:
-
-![Canvas Studio Hero — Canvas Editor UI](example/assets/screenshots/hero-canvas.png)
-
-### 🎯 End-to-End Flow
-
-```
-Template Picker  →  Canvas Editor  →  Brand Auto-Fill  →  Export  →  Share
-     │                  │                 │             │          │
-     ▼                  ▼                 ▼             ▼          ▼
-  [Grid of          [CustomPainter     [business_name   [PNG/JPG   [WhatsApp,
-   templates]         canvas +          Sharma           MP4]       Instagram]
-   5 starter          RepaintBoundary   Electronics]      (on-device)
-   templates]         layers)
-```
-
----
-
 ## 💡 The Idea
 
 **One canvas for image and video.** Pick a template or start blank, layer text, image, shape, sticker and paint, add music, auto-fill your brand, export PNG / JPG / MP4 up to 4K — on-device, offline-first.
