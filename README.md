@@ -24,6 +24,26 @@ Template Picker  →  Canvas Editor  →  Brand Auto-Fill  →  Export  →  Sha
 
 ---
 
+## 💡 The Idea
+
+**One canvas for image and video.** Pick a template or start blank, layer text, image, shape, sticker and paint, add music, auto-fill your brand, export PNG / JPG / MP4 up to 4K — on-device, offline-first.
+
+| Home | Editor | Text |
+| --- | --- | --- |
+| <img src="docs/reference/01-home.jpg" width="270" alt="Home"> | <img src="docs/reference/02-canvas-editor-layers.jpg" width="270" alt="Canvas editor"> | <img src="docs/reference/03-text-styling-font.jpg" width="270" alt="Text styling"> |
+| Music | Templates | Brand |
+| <img src="docs/reference/04-add-music-video.jpg" width="270" alt="Add music"> | <img src="docs/reference/05-templates.jpg" width="270" alt="Templates"> | <img src="docs/reference/06-brand-auto-fill.jpg" width="270" alt="Brand Auto-Fill"> |
+| Export | Demo: pill | Demo: ribbon |
+| <img src="docs/reference/07-export-project.jpg" width="270" alt="Export"> | <img src="docs/reference/08-demo-badge-pill.jpg" width="270" alt="Demo badge, pill"> | <img src="docs/reference/09-demo-badge-ribbon.jpg" width="270" alt="Demo badge, ribbon"> |
+| Demo: splash | | |
+| <img src="docs/reference/10-demo-badge-splash.jpg" width="270" alt="Demo badge, splash"> |
+
+Screens 8–10 are the same Home screen — three "DEMO APP" options. Pick one.
+
+Names and numbers in the screens are placeholder demo content.
+
+---
+
 ## ✨ Features
 
 | Feature | Description | Status | Preview |
