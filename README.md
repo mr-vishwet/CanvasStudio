@@ -22,6 +22,8 @@
 
 Screens 8–10 are the same Home screen — three "DEMO APP" options. Pick one.
 
+These images are initial references only — still in development, they will change later. They are added for the visual flow and the requirements of the library.
+
 Names and numbers in the screens are placeholder demo content.
 
 ---
