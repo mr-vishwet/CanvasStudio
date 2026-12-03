@@ -2,6 +2,8 @@
 
 > A lightweight, general-purpose Flutter SDK for building image & video editing canvas experiences — **offline-first, on-device, pub.dev ready**.
 
+> 🚧 **Still in development** — APIs and features may change.
+
 ---
 
 ## 💡 The Idea
