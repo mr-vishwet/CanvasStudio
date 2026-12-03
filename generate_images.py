@@ -18,6 +18,8 @@ GREEN = (76, 175, 80)
 def get_font(size, bold=True):
     """Try to load a decent font, fallback to default."""
     font_paths = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
         "/c/Windows/Fonts/arialbd.ttf" if bold else "/c/Windows/Fonts/arial.ttf",
         "/c/Windows/Fonts/segoeuib.ttf" if bold else "/c/Windows/Fonts/segoeui.ttf",
         "/c/Windows/Fonts/calibrib.ttf" if bold else "/c/Windows/Fonts/calibri.ttf",
@@ -193,69 +195,207 @@ def generate_feature_video():
 
 
 def generate_architecture():
-    """Architecture diagram image."""
-    W, H = 1000, 700
-    img = Image.new("RGB", (W, H), DARK_BG)
+    """Architecture diagram image — professional light-theme version.
+
+    Light background (reads cleanly in the GitHub README), real fonts
+    (DejaVu on Linux — the old version used Windows-only font paths and
+    fell back to PIL's tiny default font, which clipped every label),
+    and the real architecture from canvas_studio_context.md.
+    Every label is measured before drawing; text that cannot fit raises
+    instead of silently clipping.
+    """
+    W, H = 1600, 1312
+    img = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(img)
 
-    d.text((40, 30), "canvas_studio SDK Architecture", font=get_font(28, bold=True), fill=WHITE)
+    INK = (26, 26, 46)
+    MUTED = (107, 114, 128)
+    VIOLET = (103, 80, 164)
+    VIOLET_DARK = (78, 58, 130)
+    VIOLET_TINT = (243, 240, 250)
+    TEAL = (13, 148, 128)
+    TEAL_TINT = (233, 247, 245)
+    AMBER = (245, 158, 11)
+    AMBER_TINT = (254, 246, 226)
+    GREEN = (56, 142, 60)
+    GREEN_TINT = (236, 247, 236)
+    CARD_LINE = (222, 216, 235)
+    BAND_LINE = (211, 203, 228)
 
-    # Host App
-    draw_rounded_rect(d, (40, 80, 300, 180), 12, PURPLE, outline=WHITE, outline_width=2)
-    d.text((70, 100), "Host App", font=get_font(20, bold=True), fill=WHITE)
-    d.text((60, 130), "Flutter Application", font=get_font(14), fill=LIGHT_GRAY)
-    d.text((60, 150), "• TemplateProvider", font=get_font(12), fill=LIGHT_GRAY)
-    d.text((60, 162), "• AudioProvider", font=get_font(12), fill=LIGHT_GRAY)
-    d.text((60, 174), "• StickerProvider", font=get_font(12), fill=LIGHT_GRAY)
+    def font(size, bold=False):
+        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+        return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/{name}", size)
 
-    # CanvasEditorWidget
-    draw_rounded_rect(d, (340, 80, 660, 180), 12, PURPLE, outline=WHITE, outline_width=2)
-    d.text((370, 100), "CanvasEditorWidget", font=get_font(20, bold=True), fill=WHITE)
-    d.text((360, 130), "Theme • Icons • Fonts • Toolbar", font=get_font(12), fill=LIGHT_GRAY)
+    def tw(text, f):
+        b = d.textbbox((0, 0), text, font=f)
+        return b[2] - b[0]
 
-    # CanvasController
-    draw_rounded_rect(d, (700, 80, 960, 180), 12, PURPLE, outline=WHITE, outline_width=2)
-    d.text((730, 100), "CanvasController", font=get_font(20, bold=True), fill=WHITE)
-    d.text((720, 130), "State • History • Selection", font=get_font(12), fill=LIGHT_GRAY)
+    def th(text, f):
+        b = d.textbbox((0, 0), text, font=f)
+        return b[3] - b[1]
 
-    # Arrows down
-    d.text((160, 190), "↓", font=get_font(24), fill=AMBER)
-    d.text((490, 190), "↓", font=get_font(24), fill=AMBER)
-    d.text((820, 190), "↓", font=get_font(24), fill=AMBER)
+    def fit(text, f, max_w, min_size=14):
+        """Shrink the font until the text fits; fail loudly if it cannot."""
+        size = f.size
+        while tw(text, f) > max_w and size > min_size:
+            size -= 1
+            f = ImageFont.truetype(f.path, size)
+        if tw(text, f) > max_w:
+            raise ValueError(f"text does not fit: {text!r} ({tw(text, f)}px > {max_w}px)")
+        return f
 
-    # Canvas Layer
-    draw_rounded_rect(d, (40, 220, 300, 320), 12, TEAL, outline=WHITE, outline_width=2)
-    d.text((70, 240), "CustomPainter Canvas", font=get_font(20, bold=True), fill=WHITE)
-    d.text((60, 270), "TextLayer • ImageLayer", font=get_font(12), fill=LIGHT_GRAY)
-    d.text((60, 282), "ShapeLayer • StickerLayer", font=get_font(12), fill=LIGHT_GRAY)
-    d.text((60, 294), "PaintLayer", font=get_font(12), fill=LIGHT_GRAY)
+    def wrap(text, f, max_w, max_lines=2):
+        words = text.split()
+        lines, cur = [], ""
+        for w in words:
+            trial = f"{cur} {w}".strip()
+            if tw(trial, f) <= max_w:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        if len(lines) > max_lines:
+            raise ValueError(f"text needs {len(lines)} lines (max {max_lines}): {text!r}")
+        return lines
 
-    # Modules Layer
-    draw_rounded_rect(d, (340, 220, 660, 320), 12, TEAL, outline=WHITE, outline_width=2)
-    d.text((370, 240), "Feature Modules", font=get_font(20, bold=True), fill=WHITE)
-    modules = ["Text Edit", "Image Edit", "Audio", "Video", "Effects", "BG Removal", "Brand Auto-Fill", "Animation"]
-    mx, my = 360, 270
-    for i, m in enumerate(modules):
-        col = i % 4
-        row = i // 4
-        d.text((mx + col * 130, my + row * 16), f"• {m}", font=get_font(12), fill=LIGHT_GRAY)
+    def center(y, text, f, cx, fill):
+        d.text((cx - tw(text, f) / 2, y), text, font=f, fill=fill)
 
-    # Export Layer
-    draw_rounded_rect(d, (700, 220, 960, 320), 12, TEAL, outline=WHITE, outline_width=2)
-    d.text((730, 240), "Export Pipeline", font=get_font(20, bold=True), fill=WHITE)
-    d.text((720, 270), "PNG/JPG → MP4 via FFmpeg", font=get_font(12), fill=LIGHT_GRAY)
-    d.text((720, 282), "On-device rendering", font=get_font(12), fill=LIGHT_GRAY)
+    def card(x, y, w, h, title, sub, accent):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=18,
+                            fill=(255, 255, 255), outline=CARD_LINE, width=2)
+        d.rounded_rectangle([x, y, x + 10, y + h], radius=5, fill=accent)
+        tf = fit(title, font(27, bold=True), w - 48)
+        center(y + 16, title, tf, x + w / 2 + 5, INK)
+        lines = wrap(sub, font(19), w - 48)
+        if 16 + th(title, tf) + 14 + len(lines) * 26 > h - 6:
+            raise ValueError(f"card content overflows: {title!r}")
+        ly = y + 16 + th(title, tf) + 14
+        for ln in lines:
+            center(ly, ln, font(19), x + w / 2 + 5, MUTED)
+            ly += 26
 
-    # Arrows to bottom
-    d.text((160, 330), "↓", font=get_font(24), fill=AMBER)
-    d.text((490, 330), "↓", font=get_font(24), fill=AMBER)
-    d.text((820, 330), "↓", font=get_font(24), fill=AMBER)
+    def band(x, y, w, h, label, tint):
+        d.rounded_rectangle([x, y, x + w, y + h], radius=22, fill=tint,
+                            outline=BAND_LINE, width=1)
+        lf = font(17, bold=True)
+        pad = 16
+        lw = tw(label, lf) + pad * 2
+        d.rounded_rectangle([x + 22, y - 15, x + 22 + lw, y + 15], radius=15,
+                            fill=VIOLET_DARK)
+        d.text((x + 22 + pad, y - 12), label, font=lf, fill=(255, 255, 255))
 
-    # Output Layer
-    draw_rounded_rect(d, (340, 360, 660, 440), 12, GREEN, outline=WHITE, outline_width=2)
-    d.text((370, 380), "Output", font=get_font(20, bold=True), fill=WHITE)
-    d.text((360, 410), "PNG • JPG • MP4", font=get_font(16), fill=WHITE)
-    d.text((360, 430), "Saved to device gallery", font=get_font(12), fill=LIGHT_GRAY)
+    def arrow(cx, y0, y1):
+        d.line([cx, y0, cx, y1 - 12], fill=AMBER, width=5)
+        d.polygon([(cx - 11, y1 - 14), (cx + 11, y1 - 14), (cx, y1)],
+                  fill=AMBER)
+
+    MX = 70
+    CW = W - 2 * MX
+    y = 48
+
+    # Header
+    center(y, "canvas_studio  —  SDK Architecture", font(42, bold=True), W / 2, INK)
+    y += 62
+    center(y, "Offline-first  ·  On-device  ·  One canvas for image and video",
+           font(22), W / 2, MUTED)
+    y += 66
+
+    # Band 1 — Host app
+    band(MX, y, CW, 150, "HOST APP", VIOLET_TINT)
+    card(MX + 24, y + 26, CW - 48, 98,
+         "Host App  (Flutter)",
+         "Embeds the SDK  ·  implements  TemplateProvider,  AudioProvider,  StickerProvider",
+         VIOLET)
+    y += 150
+    arrow(W / 2, y + 4, y + 34)
+    y += 34
+
+    # Band 2 — Interface & state
+    band(MX, y, CW, 168, "INTERFACE  &  STATE", VIOLET_TINT)
+    bw = (CW - 48 - 70) / 2
+    card(MX + 24, y + 30, bw, 108,
+         "CanvasEditorWidget",
+         "Main entry widget  ·  theme, icons, fonts, toolbar",
+         VIOLET)
+    card(MX + 24 + bw + 70, y + 30, bw, 108,
+         "CanvasController",
+         "Single source of truth  ·  undo / redo ×50  ·  selection",
+         VIOLET)
+    # two-way arrow between the two cards
+    ax = MX + 24 + bw + 12
+    ay = y + 30 + 54
+    d.line([ax, ay, ax + 46, ay], fill=AMBER, width=5)
+    d.polygon([(ax + 46, ay - 8), (ax + 46, ay + 8), (ax + 58, ay)], fill=AMBER)
+    d.polygon([(ax, ay - 8), (ax, ay + 8), (ax - 12, ay)], fill=AMBER)
+    y += 168
+    arrow(W / 2, y + 4, y + 34)
+    y += 34
+
+    # Band 3 — Core
+    band(MX, y, CW, 168, "CORE", TEAL_TINT)
+    bw3 = (CW - 48 - 2 * 36) / 3
+    x3 = MX + 24
+    card(x3, y + 30, bw3, 108,
+         "CanvasDocument",
+         "Text · Image · Shape · Sticker · Paint",
+         TEAL)
+    card(x3 + bw3 + 36, y + 30, bw3, 108,
+         "CanvasPainter",
+         "CustomPainter  ·  paints layers in z-order",
+         TEAL)
+    card(x3 + 2 * (bw3 + 36), y + 30, bw3, 108,
+         "ExportRenderer",
+         "Offscreen high-res render  ·  PNG / JPG",
+         TEAL)
+    y += 168
+    arrow(W / 2, y + 4, y + 34)
+    y += 34
+
+    # Band 4 — Feature modules
+    band(MX, y, CW, 168, "FEATURE MODULES", AMBER_TINT)
+    mods = ["Text", "Image", "Audio", "Video",
+            "Effects", "BG Removal", "Brand Auto-Fill", "Animation"]
+    pw = (CW - 48 - 3 * 24) / 4
+    ph = 44
+    for i, m in enumerate(mods):
+        col, row = i % 4, i // 4
+        px = MX + 24 + col * (pw + 24)
+        py = y + 32 + row * (ph + 18)
+        d.rounded_rectangle([px, py, px + pw, py + ph], radius=22,
+                            fill=(255, 255, 255), outline=AMBER, width=2)
+        mf = fit(m, font(21, bold=True), pw - 24)
+        center(py + (ph - th(m, mf)) / 2 - 2, m, mf, px + pw / 2, INK)
+    y += 168
+    arrow(W / 2, y + 4, y + 34)
+    y += 34
+
+    # Band 5 — On-device services
+    band(MX, y, CW, 168, "ON-DEVICE SERVICES", TEAL_TINT)
+    bw = (CW - 48 - 70) / 2
+    card(MX + 24, y + 30, bw, 108,
+         "Host Providers",
+         "TemplateProvider  ·  AudioProvider  ·  StickerProvider",
+         TEAL)
+    card(MX + 24 + bw + 70, y + 30, bw, 108,
+         "On-Device Engines",
+         "FFmpeg (MP4)  ·  ONNX U2Net (BG removal)  ·  just_audio",
+         TEAL)
+    y += 168
+    arrow(W / 2, y + 4, y + 34)
+    y += 34
+
+    # Output bar
+    d.rounded_rectangle([MX, y, MX + CW, y + 92], radius=20, fill=GREEN)
+    of = fit("PNG   ·   JPG   ·   MP4      →      saved to device gallery",
+             font(30, bold=True), CW - 360)
+    d.text((MX + 36, y + 28), "PNG   ·   JPG   ·   MP4      →      saved to device gallery",
+           font=of, fill=(255, 255, 255))
+    note = "91% works offline"
+    nf = font(22, bold=True)
+    d.text((MX + CW - 36 - tw(note, nf), y + 31), note, font=nf, fill=(255, 255, 255))
 
     img.save("docs/assets/architecture.png")
     print("Saved docs/assets/architecture.png")
