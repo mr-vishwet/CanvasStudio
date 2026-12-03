@@ -28,19 +28,19 @@ Names and numbers in the screens are placeholder demo content.
 
 ## ✨ Features
 
-| Feature | Description | Preview |
-|---------|-------------|---------|
-| 🖼️ **Layered Canvas** | Text, Image, Shape, Sticker, Paint layers with z-order | |
-| 🎬 **Video Export** | Image + audio → MP4 via on-device FFmpeg | ![Video Export](example/assets/screenshots/feature-video.png) |
-| 🏷️ **Brand Auto-Fill** | PlaceholderName matching + logo injection | |
-| 🧹 **BG Removal** | On-device ONNX U2Net (no API cost) | ![Image Editing](example/assets/screenshots/feature-image.png) |
-| 🌐 **Indic Scripts** | Devanagari, Bengali, Tamil, Telugu, Gujarati | ![Text Editing](example/assets/screenshots/feature-text.png) |
-| 🎨 **Full Customization** | Theme, icons, fonts, toolbar, hooks | |
-| 📦 **Template System** | Pluggable `TemplateProvider` interface | |
-| 🎵 **Audio Library** | Pluggable `AudioProvider` with preview | |
-| ↩️ **Undo/Redo** | 50-step immutable snapshot stack | |
-| 📐 **Snap Lines** | Center + edge alignment guides | |
-| 📱 **Offline-First** | 91% of features work without internet | |
+| Feature | Description |
+|---------|-------------|
+| 🖼️ **Layered Canvas** | Text, Image, Shape, Sticker, Paint layers with z-order |
+| 🎬 **Video Export** | Image + audio → MP4 via on-device FFmpeg |
+| 🏷️ **Brand Auto-Fill** | PlaceholderName matching + logo injection |
+| 🧹 **BG Removal** | On-device ONNX U2Net (no API cost) |
+| 🌐 **Indic Scripts** | Devanagari, Bengali, Tamil, Telugu, Gujarati |
+| 🎨 **Full Customization** | Theme, icons, fonts, toolbar, hooks |
+| 📦 **Template System** | Pluggable `TemplateProvider` interface |
+| 🎵 **Audio Library** | Pluggable `AudioProvider` with preview |
+| ↩️ **Undo/Redo** | 50-step immutable snapshot stack |
+| 📐 **Snap Lines** | Center + edge alignment guides |
+| 📱 **Offline-First** | 91% of features work without internet |
 
 ---
 
